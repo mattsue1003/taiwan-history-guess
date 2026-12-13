@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>台灣歷史事件猜猜看｜看老照片，猜這是哪一件大事</title>
+<meta name="description" content="台灣歷史上的重要事件：看老照片猜是哪一件大事，猜不到有提示和三選一，公布答案後看一段當年的影像。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eee8da;--card:#fbf8f0;--ink:#1f1d1a;--ink2:#55504a;--red:#b3261e;--gold:#d9a72e;--teal:#223f6b;--line:#cfc6b2}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#cfc8b8;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;background:var(--paper);
+ background-image:repeating-linear-gradient(0deg,rgba(31,29,26,.03) 0 1px,transparent 1px 6px)}
+.serif{font-family:"Noto Serif TC","Songti TC",serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.view{position:absolute;inset:0;display:none}.view.on{display:block}
+.btn{height:76px;padding:0 34px;border-radius:12px;font-size:32px;font-weight:900;background:var(--card);border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);transition:transform .08s}
+.btn:active{transform:translate(3px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.pri{background:var(--teal);color:#fff}
+.btn.gold{background:var(--gold)}
+.btn.sm{height:60px;font-size:26px;padding:0 22px}
+/* 首頁 */
+#home .ttl{position:absolute;left:70px;top:56px;width:680px}
+#home .kick{display:inline-block;border:3px solid var(--ink);font-size:26px;font-weight:900;padding:6px 18px;letter-spacing:6px;background:var(--gold)}
+#home h1{font-size:100px;line-height:1.1;font-weight:900;margin-top:20px;letter-spacing:2px}
+#home h1 em{font-style:normal;color:var(--red)}
+#home .sub{font-size:34px;font-weight:700;color:var(--ink2);margin-top:18px;line-height:1.45}
+.how{position:absolute;left:70px;top:520px;width:680px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.how div{display:flex;align-items:center;gap:16px;background:var(--card);border:2.5px solid var(--ink);padding:14px 16px;font-size:27px;font-weight:700;line-height:1.25}
+.how b{flex:0 0 50px;height:50px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:28px}
+.hbtn{position:absolute;left:70px;top:756px;display:flex;gap:18px;align-items:center}
+#grid{position:absolute;left:800px;top:60px;width:740px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{height:150px;background:var(--card);border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);position:relative;overflow:hidden;font-size:60px;font-weight:900;font-family:"Noto Serif TC",serif}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.5)}
+.tile span{position:absolute;left:0;top:0;background:var(--ink);color:var(--paper);font-size:26px;padding:2px 12px;font-family:"Noto Sans TC",sans-serif}
+.tile small{position:absolute;left:0;right:0;bottom:0;background:rgba(51,38,27,.82);color:#fff;font-size:22px;font-family:"Noto Sans TC",sans-serif;font-weight:700;padding:5px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.q{background:repeating-linear-gradient(-45deg,#e9dfca,#e9dfca 14px,#f4ecdb 14px,#f4ecdb 28px);color:rgba(51,38,27,.35)}
+#home .foot{position:absolute;left:800px;width:740px;bottom:44px;font-size:21px;color:var(--ink2);line-height:1.5;font-weight:500}
+#home .foot a{color:var(--red);font-weight:700;cursor:pointer;text-decoration:underline}
+/* 題目 */
+#bar{position:absolute;left:40px;right:40px;top:28px;height:70px;display:flex;align-items:center;gap:20px}
+#no{font-size:44px;font-weight:900}#no span{color:var(--red)}
+#chips{margin-left:auto;display:flex;gap:10px}
+.chip{height:50px;padding:0 20px;border:2.5px solid var(--ink);font-size:24px;font-weight:700;display:flex;align-items:center;background:var(--card);opacity:.4}
+.chip.on{opacity:1}.chip.now{background:var(--ink);color:var(--paper);opacity:1}
+#pics{position:absolute;left:44px;right:44px;top:112px;height:486px;display:flex;gap:26px;justify-content:center}
+.pic{flex:1;max-width:740px;position:relative;background:#fff;padding:14px 14px 14px;box-shadow:5px 7px 0 rgba(51,38,27,.85);border:2px solid var(--ink);cursor:zoom-in}
+.pic:nth-child(1){transform:rotate(-1.2deg)}.pic:nth-child(2){transform:rotate(.8deg)}.pic:nth-child(3){transform:rotate(-.6deg)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;background:#ddd}
+.pic i{position:absolute;left:22px;top:22px;width:46px;height:46px;background:var(--ink);color:#fff;font-style:normal;font-weight:900;font-size:26px;display:grid;place-items:center}
+.pic:before{content:"";position:absolute;left:50%;top:-16px;width:120px;height:32px;margin-left:-60px;background:rgba(201,149,43,.55);transform:rotate(-2deg);z-index:2}
+#hint{position:absolute;left:44px;right:44px;top:622px;height:122px;background:var(--card);border:3px solid var(--ink);box-shadow:5px 6px 0 rgba(51,38,27,.85);display:flex;align-items:center;gap:22px;padding:0 28px;cursor:zoom-in;overflow:hidden}
+#hint .lb{flex:0 0 auto;font-size:28px;font-weight:900;color:#fff;background:var(--red);padding:6px 16px;letter-spacing:4px}
+#hint .tx{flex:1;min-width:0;height:108px;display:flex;align-items:center;font-size:44px;font-weight:700;line-height:1.25;overflow:hidden}
+#hint.wait{cursor:default;background:repeating-linear-gradient(-45deg,#e9dfca,#e9dfca 16px,#f4ecdb 16px,#f4ecdb 32px)}
+#hint.wait .tx{color:rgba(51,38,27,.35);font-size:40px}
+#foot{position:absolute;left:44px;right:44px;top:770px;height:100px;display:flex;align-items:center;gap:16px}
+#opts{flex:1;display:flex;gap:14px;min-width:0}
+.opt{flex:1;min-width:0;height:92px;background:var(--card);border:3px solid var(--ink);box-shadow:4px 5px 0 var(--ink);font-size:36px;font-weight:900;display:flex;align-items:center;gap:12px;padding:0 16px;white-space:nowrap;overflow:hidden}
+.opt b{flex:0 0 52px;height:52px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:30px}
+.opt span{overflow:hidden;text-overflow:ellipsis}
+.opt.sel{background:var(--gold)}
+#tip{flex:1;font-size:32px;font-weight:700;color:var(--ink2);text-align:center}
+/* 答案 */
+#ans{position:absolute;left:0;right:0;top:104px;bottom:0;display:none}
+#play.rev #ans{display:block}#play.rev #pics,#play.rev #hint,#play.rev #foot{display:none}
+#tv{position:absolute;left:44px;top:10px;width:1010px;height:568px;background:#111;border:4px solid var(--ink);overflow:hidden;box-shadow:6px 7px 0 rgba(51,38,27,.85)}
+#vid,#vid iframe{width:100%;height:100%;display:block}
+#msg{position:absolute;left:0;right:0;bottom:0;background:rgba(168,69,47,.95);color:#fff;font-size:26px;font-weight:700;padding:10px;text-align:center;display:none}
+#vsrc{position:absolute;left:44px;top:590px;width:1010px;font-size:21px;color:var(--ink2);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#side{position:absolute;left:1084px;top:6px;width:472px;height:660px;display:flex;flex-direction:column;gap:12px}
+#seal{align-self:flex-start;border:4px solid var(--red);color:var(--red);font-size:28px;font-weight:900;letter-spacing:3px;padding:4px 16px;transform:rotate(-3deg);background:rgba(255,253,247,.7)}
+#song{height:118px;flex:0 0 118px;display:flex;align-items:center;font-size:96px;font-weight:900;line-height:1.08;font-family:"Noto Serif TC",serif;overflow:hidden}
+#ver{font-size:24px;line-height:1.3;font-weight:700;color:var(--teal)}
+#res{font-size:28px;font-weight:900;color:var(--red);min-height:8px}
+.box{background:var(--card);border:3px solid var(--ink);padding:12px 18px;display:flex;flex-direction:column;cursor:zoom-in;min-height:0}
+.box small{font-size:22px;font-weight:900;color:var(--red);letter-spacing:3px}
+.box div{flex:1;min-height:0;overflow:hidden;display:flex;align-items:safe center;font-size:32px;font-weight:700;line-height:1.35}
+#fact{flex:2.2}#talk{flex:1}
+#abtn{position:absolute;left:44px;right:44px;top:680px;display:flex;gap:14px;align-items:center}
+#abtn .sp{flex:1}#stv{font-size:22px;font-weight:700;color:var(--ink2);min-width:92px;text-align:center}#abtn .btn{padding:0 20px}
+#stage.big #tv{left:0;top:-104px;width:1600px;height:900px;border:0;z-index:50}
+#small{position:absolute;right:30px;top:24px;z-index:60;display:none}#stage.big #small{display:block}
+/* 放大 */
+#zoom{position:absolute;inset:0;background:rgba(30,22,15,.9);display:none;z-index:80;cursor:zoom-out;place-items:center}
+#zoom.on{display:grid}
+#zoom img{max-height:800px;max-width:1500px;min-height:560px;object-fit:contain;background:#fff;border:10px solid #fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#zt{width:1400px;height:640px;background:var(--card);border:5px solid var(--ink);padding:50px 70px;display:flex;align-items:center;font-size:96px;line-height:1.35;font-weight:700;overflow:hidden}
+#zoom .x{position:absolute;right:40px;top:30px;color:#fff;font-size:30px;font-weight:700}
+#zn{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#fff;font-size:28px;font-weight:700}
+/* 出處 */
+#cred{padding:60px 70px;overflow:auto}
+#cred h2{font-size:54px;font-weight:900;margin-bottom:10px}
+#cred p{font-size:24px;line-height:1.6;color:var(--ink2);margin-bottom:14px}
+#cl{columns:3;column-gap:30px;font-size:17px;line-height:1.5}
+#cl div{break-inside:avoid;margin-bottom:6px}#cl a{color:var(--ink)}
+#cred .btn{position:absolute;right:60px;top:50px}
+</style></head><body>
+<div id="stage">
+ <section id="home" class="view on">
+  <div class="ttl"><span class="kick">老照片・猜大事・看影像</span>
+   <h1 class="serif">台灣歷史事件<br><em>猜猜看</em></h1>
+   <div class="sub">這些事，課本有寫、家裡也有人經歷過。<br>看老照片，猜猜這是哪一件大事？</div></div>
+  <div class="how"><div><b>1</b>看老照片猜猜看</div><div><b>2</b>提示＋三選一</div><div><b>3</b>看當年的影像</div><div><b>4</b>一起聊一聊</div></div>
+  <div class="hbtn"><button class="btn pri" id="bGo">▶ 開始</button><button class="btn sm" id="bReset">重新計算</button></div>
+  <div id="grid"></div>
+  <div class="foot">點任何一格可以直接跳到那一題。操作：空白鍵或 → 下一步、← 上一步、1 2 3 選答案、點照片或文字可放大。<br>影片為 YouTube 嵌入播放，照片取自維基共享資源。<a id="bCred">照片與影片出處</a></div>
+ </section>
+ <section id="play" class="view">
+  <div id="bar"><button class="btn sm" id="bHome">◀ 目錄</button><div id="no"></div>
+   <div id="chips"><div class="chip">老照片</div><div class="chip">提示三選一</div><div class="chip">答案影像</div></div></div>
+  <div id="pics"></div>
+  <div id="hint"><div class="lb">提示</div><div class="tx"></div></div>
+  <div id="foot"><button class="btn sm" id="bPrev">◀ 上一步</button><div id="tip"></div><div id="opts"></div><button class="btn pri" id="bNext"></button></div>
+  <div id="ans">
+   <div id="tv"><div id="vid"></div><div id="msg"></div></div><div id="vsrc"></div>
+   <div id="side"><div id="seal"></div><div id="song"></div><div id="ver"></div><div id="res"></div>
+    <div class="box" id="fact"><small>發生了什麼</small><div></div></div>
+    <div class="box" id="talk"><small>聊一聊</small><div></div></div></div>
+   <div id="abtn"><button class="btn sm" id="bBack">◀ 回選項</button><button class="btn gold" id="bRe">↻ 再看一次</button><button class="btn" id="bBig">⤢ 影片放大</button><span class="sp"></span><button class="btn sm" id="bEar">◀ 早 5 秒</button><span id="stv"></span><button class="btn sm" id="bLate">晚 5 秒 ▶</button><button class="btn pri" id="bNx">下一題 ▶</button></div>
+   <button class="btn sm" id="small">✕ 縮小影片</button>
+  </div>
+ </section>
+ <section id="cred" class="view"><button class="btn sm" id="bCb">◀ 回首頁</button><h2 class="serif">照片與影片出處</h2>
+  <p>影片皆為 YouTube 嵌入播放，著作權屬原權利人。照片取自維基共享資源（Wikimedia Commons），依各自的授權條款使用，以下列出作者、授權與原始頁面。</p><div id="cl"></div></section>
+ <div id="zoom"><span class="x">點一下關閉</span><img id="zi" alt=""><div id="zt"></div><div id="zn"></div></div>
+</div>
+<script>
+const DATA={"items": [{"k": "mudan", "t": "牡丹社事件", "loc": "屏東縣 牡丹鄉・車城一帶（石門）", "yr": "1874 年", "end": "1874 年 5 月", "h": "琉球船員在臺灣南部遇難，三年後日本派兵登陸屏東山區。", "o": ["羅妹號事件", "牡丹社事件", "清法戰爭"], "a": 1, "fact": "1871 年琉球船隻漂流到臺灣東南海岸，多名船員遇害。1874 年日本以此為理由出兵，從車城一帶登陸，在石門與排灣族人交戰，這是日本明治維新後第一次對外用兵。事後清朝派沈葆楨來臺，加強防務，蓋了恆春城等建設。", "talk": "您小時候有聽過「石門古戰場」或恆春老城的故事嗎？有沒有去屏東車城、牡丹玩過？", "yt": "lxG4vlXGoeA", "st": 88, "len": 75, "vt": "公視台語台 台灣記事簿〈怎會漂流到海外？牡丹社事件戰死勇士的頭顱終於回家了！〉", "im": ["h01_a.jpg", "h01_b.jpg"]}, {"k": "maguan", "t": "馬關條約・割讓臺灣", "loc": "日本下關（馬關）簽約；臺灣、澎湖割讓", "yr": "1895 年", "end": "1895 年 4 月", "h": "甲午戰爭清朝戰敗，在日本簽下條約，臺灣從此改由日本統治。", "o": ["馬關條約・割讓臺灣", "劉銘傳設立臺灣省", "清法戰爭滬尾之役"], "a": 0, "fact": "1895 年 4 月 17 日，清朝代表李鴻章與日本代表伊藤博文在日本下關簽約，把臺灣和澎湖割讓給日本。消息傳來，臺灣各地組成義軍抵抗日軍登陸，史稱乙未戰爭；臺灣從此進入約 50 年的日治時期。", "talk": "家裡長輩有沒有說過「日本時代」開始時的事？您在學校是怎麼學到這段歷史的？", "yt": "l5XVtjm487o", "st": 63, "len": 80, "vt": "客家電視 HakkaTV〈2015客家新聞「乙未客家魂」專題：1895年中日馬關條約 割讓台灣.澎湖〉", "im": ["h02_a.jpg", "h02_b.jpg"]}, {"k": "wushe", "t": "霧社事件", "loc": "南投縣 仁愛鄉 霧社", "yr": "1930 年", "end": "1930 年 10 月", "h": "南投山區，賽德克族頭目趁學校運動會那天，帶領族人起事。", "o": ["西來庵事件", "北埔事件", "霧社事件"], "a": 2, "fact": "1930 年 10 月 27 日，馬赫坡社頭目莫那・魯道帶領賽德克族多個部落，在霧社學校運動會時襲擊日本人。日本隨即調派軍警，用飛機、山砲強力鎮壓，莫那・魯道自盡，許多族人犧牲；倖存者後來被遷到川中島（今清流部落）。", "talk": "您看過電影《賽德克・巴萊》嗎？或去過霧社、清境一帶，聽過當地的故事嗎？", "yt": "M7iXPZpwwPg", "st": 31, "len": 60, "vt": "公視戲劇 PTS Drama〈2011-01-15公視晚間新聞（霧社事件 賽德克族的歷史傷口）〉", "im": ["h03_a.jpg", "h03_b.jpg"]}, {"k": "chianan", "t": "嘉南大圳完工", "loc": "臺南市 官田區 烏山頭水庫；嘉南平原", "yr": "1930 年", "end": "1930 年 5 月", "h": "日本工程師八田與一設計，花十年蓋好水庫和長長的水路，南部農田從此有水可灌。", "o": ["嘉南大圳完工", "縱貫線鐵路通車", "日月潭發電廠完工"], "a": 0, "fact": "這項水利工程由八田與一設計，1920 年 9 月開工，先建烏山頭水庫，再開鑿水路連通曾文溪與濁水溪，1930 年 5 月完工。完工後嘉南平原的水田大幅增加，成為臺灣重要的穀倉。", "talk": "您家裡或親戚有沒有種田、輪流放水灌溉的經驗？還記得「三年輪作」嗎？", "yt": "AxAl1dAktM0", "st": 24, "len": 90, "vt": "中國土木水利工程學會〈台灣公共建設檔案：農田水利篇 烏山頭水庫、嘉南大圳〉", "im": ["h04_a.jpg", "h04_b.jpg", "h04_c.jpg"]}, {"k": "raid", "t": "臺北大空襲", "loc": "臺北城內（今博愛特區、總統府一帶）", "yr": "1945 年", "end": "1945 年 5 月 31 日", "h": "二戰末期，美軍飛機大規模轟炸，連總督府都被炸中。", "o": ["臺南大空襲", "新竹機場空襲", "臺北大空襲"], "a": 2, "fact": "1945 年 5 月 31 日，美軍第五航空隊出動轟炸機，對臺北進行二戰期間最大規模的空襲，總督府（今總統府）等建築嚴重受損，市區許多房屋倒塌燒毀，死傷慘重。空襲前美軍曾先投下傳單警告。", "talk": "您或家中長輩有沒有聽過「走空襲」、躲防空壕的經驗？家裡有沒有留下當年的故事？", "yt": "T9CG5xHsLY8", "st": 76, "len": 40, "vt": "公台語〈二戰浮世錄/ 岡山.台北大空襲 美檔案影片重現（2015-08-25 公視台語新聞）〉", "im": ["h05_a.jpg", "h05_b.jpg", "h05_c.jpg"]}, {"k": "retro", "t": "臺灣光復受降典禮", "loc": "臺北公會堂（今臺北中山堂）", "yr": "1945 年", "end": "1945 年 10 月 25 日", "h": "日本戰敗後，日本在臺最高長官在臺北公會堂交出投降書。", "o": ["臺灣省政府成立典禮", "臺灣光復受降典禮", "國民政府遷都臺北"], "a": 1, "fact": "1945 年 8 月日本宣布投降。10 月 25 日，臺灣總督安藤利吉在臺北公會堂（今中山堂）向中華民國代表陳儀投降，臺灣結束日治時期，這一天後來訂為臺灣光復節。", "talk": "您記得小時候光復節學校或村里有什麼慶祝活動嗎？有沒有去過中山堂？", "yt": "Wy8LSV1QzwA", "st": 84, "len": 70, "vt": "中華民國僑務委員會 OCAC〈臺灣光復〉", "im": ["h06_a.jpg", "h06_b.jpg", "h06_c.jpg"]}, {"k": "e228", "t": "二二八事件", "loc": "臺北市（天馬茶房一帶起，後擴及全臺）", "yr": "1947 年", "end": "1947 年 2 月", "h": "一起查緝私菸的衝突，引發全臺各地的抗爭與鎮壓。", "o": ["二二八事件", "四六事件", "美麗島事件"], "a": 0, "fact": "1947 年 2 月 27 日傍晚，專賣局查緝員在臺北查緝私菸時打傷菸販，又開槍誤殺路人；隔天民眾到專賣局與長官公署抗議，衝突擴大到全臺。3 月政府派軍隊來臺鎮壓，許多人被捕、失蹤或喪命，這段歷史後來長期成為禁忌，直到 1990 年代才陸續平反、道歉與賠償。", "talk": "這段歷史過去很少公開談。您是什麼時候、從哪裡第一次聽到二二八的？願意的話可以分享。", "yt": "4WfH9FhRct8", "st": 4, "len": 86, "vt": "財團法人二二八事件紀念基金會〈二二八紀念館沿革〉", "im": ["h07_a.jpg", "h07_b.jpg", "h07_c.jpg"]}, {"k": "b823", "t": "八二三砲戰", "loc": "金門", "yr": "1958 年", "end": "1958 年 8 月", "h": "那年夏天，對岸的砲彈像下雨一樣落在一座前線小島上，軍艦冒險運補。", "o": ["古寧頭戰役", "八二三砲戰", "大陳島撤退"], "a": 1, "fact": "1958 年 8 月 23 日傍晚，對岸突然向金門大規模砲擊，砲戰最激烈的時期持續到 10 月初。國軍在美國協助下由海上冒險運補，守住了金門。之後對岸改成「單打雙不打」，零星砲擊一直延續到 1979 年元旦才停止。", "talk": "您或家人有沒有在金門當過兵？當年聽到前線砲戰的消息，家裡的人是怎麼說的？", "yt": "rHP3EQnt3vY", "st": 7, "len": 80, "vt": "檔案臺灣〈民國47年 八二三炮戰 海運補給金門 1958, Maritime Supply to Kinmen, Taiwan〉", "im": ["h08_a.jpg", "h08_b.jpg", "h08_c.jpg"]}, {"k": "b87", "t": "八七水災", "loc": "中南部（彰化、臺中、苗栗等縣市）", "yr": "1959 年", "end": "1959 年 8 月", "h": "一個熱帶低氣壓帶來連續豪雨，中南部大片村莊和鐵路被洪水淹沒。", "o": ["葛樂禮颱風", "八七水災", "白河大地震"], "a": 1, "fact": "1959 年 8 月 7 日起，熱帶性低氣壓帶來連日豪雨，苗栗、臺中、彰化等中南部縣市河水暴漲，房屋、農田、鐵路、橋梁大量被沖毀。這是臺灣戰後最嚴重的水災之一，死亡與失蹤超過一千人；國軍和美軍都出動救災，全臺也發起捐款救助。", "talk": "八七水災那年您幾歲？住的地方有沒有淹水，或聽長輩講過當年的情形？", "yt": "bbh7thunFhM", "st": 215, "len": 80, "vt": "華視懷舊頻道〈1959 #八七水災－1977 #賽洛瑪颱風 風雨後的記憶痕跡｜懷舊新聞系列〉", "im": ["h09_a.jpg", "h09_b.jpg", "h09_c.jpg"]}, {"k": "cih", "t": "中部橫貫公路通車", "loc": "臺中東勢—花蓮太魯閣", "yr": "1960 年", "end": "1960 年 5 月", "h": "退伍老兵拿著鋤頭、炸藥，在高山峽谷裡一寸一寸開出一條東西向的公路。", "o": ["中部橫貫公路通車", "北部橫貫公路通車", "南部橫貫公路通車"], "a": 0, "fact": "這條公路 1956 年 7 月開工，主要由退除役官兵在中央山脈的峭壁間開鑿，1960 年 5 月 9 日通車，第一次把臺灣東部和西部用公路連起來。施工非常艱險，有兩百多人因公殉職，太魯閣的長春祠就是為紀念他們而建。", "talk": "您有沒有坐過金馬號或公路局的車走中橫、去太魯閣或梨山玩？印象最深的是哪一段風景？", "yt": "iLaQNuHywhc", "st": 7, "len": 80, "vt": "報時光UDNtime〈【歷史上的今天0509】1960年代重大建設，最艱鉅的工程「中橫公路」通車〉", "im": ["h10_a.jpg", "h10_b.jpg"]}, {"k": "ttv", "t": "台灣電視公司開播", "loc": "臺北市八德路", "yr": "1962 年", "end": "1962 年 10 月", "h": "雙十節這一天，臺灣第一家電視台正式開播，家裡從此多了一台會動的「箱子」。", "o": ["中國電視公司開播", "台灣電視公司開播", "中華電視台開播"], "a": 1, "fact": "1962 年 10 月 10 日，臺灣第一家無線電視台在臺北開播，由蔣宋美齡女士主持開播典禮。當時電視機很貴，很多人是到有電視的鄰居家或店門口一起看，之後《群星會》等節目陪伴了許多家庭。", "talk": "您家第一台電視是哪一年買的？當年是不是很多鄰居擠在一起看電視？最愛看哪個節目？", "yt": "ls0Pi4s-V28", "st": 2, "len": 41, "vt": "檔案臺灣〈民國51年 台灣電視公司開播 1962, Taiwan Television Company Begins Broadcasting〉", "im": ["h11_a.jpg", "h11_b.jpg"]}, {"k": "smr", "t": "石門水庫完工", "loc": "桃園大溪、龍潭（大漢溪）", "yr": "1964 年", "end": "1964 年 6 月", "h": "在桃園的大漢溪上，花了八年築起一座高大的水壩，可以防洪、灌溉、發電又供水。", "o": ["曾文水庫完工", "石門水庫完工", "德基水庫完工"], "a": 1, "fact": "這座水庫前後施工約八年，1964 年 6 月 14 日舉行竣工典禮，是政府遷臺後第一個大型水利建設，當時號稱遠東最大的水利工程之一。它兼具灌溉、發電、給水、防洪和觀光等功能，到現在仍供應桃園和大臺北地區用水。", "talk": "您有沒有去石門水庫玩過、吃過活魚三吃？還記得當年水庫剛蓋好時的樣子嗎？", "yt": "pSyd3J3Jb-E", "st": 23, "len": 80, "vt": "報時光UDNtime〈【歷史上的今天0614】8年辛勤、投資32億元！石門水庫隆重舉行竣工典禮〉", "im": ["h12_a.jpg", "h12_b.jpg", "h12_c.jpg"]}, {"k": "hongye", "t": "紅葉少棒擊敗日本隊", "loc": "臺北市立棒球場", "yr": "1968 年", "end": "1968 年 8 月", "h": "臺東山上一群打赤腳練球的原住民小朋友，在臺北球場以 7 比 0 贏了來訪的日本強隊。", "o": ["金龍少棒奪世界冠軍", "楊傳廣奧運得銀牌", "紅葉少棒擊敗日本隊"], "a": 2, "fact": "1968 年 8 月，日本和歌山少棒隊來臺比賽，臺東延平鄉山上的小學球隊在臺北市立棒球場以 7 比 0 擊敗對手，全臺為之轟動。這場勝利帶動了臺灣的少棒熱潮，隔年金龍少棒就拿下世界冠軍。", "talk": "您還記得半夜爬起來看少棒轉播、放鞭炮的那些年嗎？當年最喜歡哪一支球隊？", "yt": "vuhD8jqTEwE", "st": 52, "len": 88, "vt": "檔案臺灣〈民國57年 中日少年棒球賽 August 1968, Sino-Japanese Junior Baseball Series〉", "im": ["h13_a.jpg"]}, {"k": "un", "t": "中華民國退出聯合國", "loc": "美國紐約聯合國總部", "yr": "1971 年", "end": "1971 年 10 月", "h": "那一夜在紐約的大會表決前，我國外交部長上台發言後，帶著代表團離開會場。", "o": ["中華民國退出聯合國", "中日斷交", "中美斷交"], "a": 0, "fact": "1971 年 10 月 25 日，聯合國大會表決第 2758 號決議，由中華人民共和國取得中國代表權。表決前，外交部長周書楷上台宣布我國退出，並率代表團離席。消息傳回國內，各界發起「莊敬自強、處變不驚」的團結運動。", "talk": "1971 年那時候您在做什麼？還記得報紙、收音機怎麼報導這個消息，大家的心情如何？", "yt": "9DsEIoAcxXI", "st": 2, "len": 88, "vt": "報時光UDNtime〈【歷史上的今天1025】中華民國退出聯合國  市井小民同感悲憤〉", "im": ["h14_a.jpg"]}, {"k": "duanjiao", "t": "中美斷交", "loc": "台北／美國華府", "yr": "1978 年", "end": "1978 年 12 月 16 日", "h": "美國總統宣布，隔年元旦起改和北京往來，台灣的老朋友要走了。", "o": ["退出聯合國", "中日斷交", "中美斷交"], "a": 2, "fact": "1978 年 12 月 16 日（台灣時間），美國宣布從 1979 年 1 月 1 日起與中華人民共和國建交，同時和中華民國斷絕正式邦交。12 月底美國代表團來台談判善後時，許多民眾拿著國旗到場表達不滿。1979 年 4 月美國通過《台灣關係法》，台美改以非官方方式繼續往來。", "talk": "那年聽到這個消息時，您在做什麼？家裡大人是怎麼說的？", "yt": "NMbd3xXuATs", "st": 15, "len": 75, "vt": "華視新聞 CH52〈【歷史上的今天】1978.12.27_中美斷交－愛國群眾示威〉", "im": ["h15_a.jpg", "h15_b.jpg"]}, {"k": "bimeili", "t": "美麗島事件", "loc": "高雄市", "yr": "1979 年", "end": "1979 年 12 月 10 日", "h": "世界人權日那天晚上，高雄街頭的一場集會演變成警民衝突。", "o": ["美麗島事件", "中壢事件", "野百合學運"], "a": 0, "fact": "1979 年 12 月 10 日世界人權日，黨外人士以雜誌社名義在高雄舉辦紀念集會，因未獲許可，現場與憲警發生衝突，雙方都有人受傷。之後多位黨外人士被捕，1980 年在軍事法庭受審並公開報導。這個事件被視為台灣民主發展的重要轉折。", "talk": "當年您是從報紙、電視還是鄰居口中聽到這件事的？", "yt": "dPmMopIgdpM", "st": 84, "len": 52, "vt": "華視新聞 CH52〈1979美麗島事件 台灣民主運動里程碑｜華視新聞 20191207〉", "im": ["h16_a.jpg", "h16_b.jpg"]}, {"k": "tanqin", "t": "開放大陸探親", "loc": "台北（紅十字會受理登記）", "yr": "1987 年", "end": "1987 年 11 月 2 日", "h": "離鄉將近四十年的老兵，終於可以排隊登記回老家看親人。", "o": ["開放出國觀光", "開放大陸探親", "開放有線電視"], "a": 1, "fact": "1987 年 11 月 2 日起，政府開放台灣民眾赴大陸探親，由中華民國紅十字會受理登記；在大陸有三等親以內親屬的民眾可以申請，現役軍人和公務員除外。登記處擠滿了離鄉多年的老兵與家屬，許多家庭從此重新聯絡上。", "talk": "您身邊有沒有長輩回大陸探親？他們回來時說了什麼、帶了什麼？", "yt": "MJGU0lNyLEc", "st": 33, "len": 40, "vt": "華視新聞 CH52〈【1987歷史上的今天】我開放申請赴陸探親〉", "im": ["h17_a.jpg"]}, {"k": "zhixuan", "t": "首次總統直選", "loc": "全台各投票所", "yr": "1996 年", "end": "1996 年 3 月 23 日", "h": "這一年，大家第一次親手投票選出國家元首；投票前海峽對岸還進行了飛彈演習。", "o": ["首次總統直選", "首次立委全面改選", "首次政黨輪替"], "a": 0, "fact": "1996 年 3 月 23 日舉行第九任總統、副總統選舉，這是第一次由人民直接投票選出總統。共有四組候選人，李登輝、連戰以約 54% 的得票率當選，投票率約 76%。選前中共在台灣附近海域試射飛彈、舉行軍演，美國派航空母艦到附近海域。", "talk": "第一次自己投票選總統時，您是去哪個投票所？心情怎麼樣？", "yt": "WSt81VAvoz0", "st": 0, "len": 70, "vt": "華視新聞 CH52〈【歷史上的今天】1996.03.23_總統副總統當選人講話〉", "im": ["h18_a.jpg", "h18_b.jpg"]}, {"k": "dizhen", "t": "九二一大地震", "loc": "南投縣集集鎮（震央）／中部地區", "yr": "1999 年", "end": "1999 年 9 月 21 日", "h": "凌晨 1 點 47 分，中部天搖地動，全台大停電。", "o": ["八七水災", "莫拉克風災", "九二一大地震"], "a": 2, "fact": "1999 年 9 月 21 日凌晨 1 點 47 分，南投集集附近發生芮氏規模 7.3 的強烈地震。這場地震造成 2,415 人死亡、29 人失蹤、超過一萬一千人受傷，約五萬一千多戶房屋全倒，全台大停電。之後全國動員救災、重建，也讓建築耐震規定更加嚴格。", "talk": "地震那天晚上您在哪裡？家裡有沒有準備防災包或做了什麼改變？", "yt": "NLDiJ923CDM", "st": 16, "len": 80, "vt": "Radio Taiwan International（央廣）〈九二一撼全台 逾5萬屋倒萬人死傷【央廣新聞】〉", "im": ["h19_a.jpg", "h19_b.jpg"]}, {"k": "gaotie", "t": "台灣高鐵通車", "loc": "板橋－左營（台北站同年 3 月加入）", "yr": "2007 年", "end": "2007 年 1 月 5 日", "h": "橘白色的子彈列車開始載客，南北之間變成一日生活圈。", "o": ["台北捷運通車", "雪山隧道通車", "台灣高鐵通車"], "a": 2, "fact": "2007 年 1 月 5 日，台灣高鐵板橋到左營段正式通車營運，同年 3 月 2 日台北站加入，全線完成。列車營運最高時速 300 公里，讓台北到高雄從大半天縮短到大約一個半到兩小時。", "talk": "您第一次搭高鐵是去哪裡？和以前坐火車、坐客運比起來有什麼不同？", "yt": "1ZST0gPecBU", "st": 0, "len": 90, "vt": "華視新聞 CH52〈【歷史上的今天】2007.01.05_台灣高鐵通車 創多項世界紀錄〉", "im": ["h20_a.jpg", "h20_b.jpg", "h20_c.jpg"]}], "cred": [{"n": 1, "u": "https://commons.wikimedia.org/wiki/File:Shimen_during_the_Subjugation_of_Mudan,_c._1874.jpg", "a": "月岡芳年（Tsukioka Yoshitoshi）；小林年充", "l": "Public domain（已裁切）"}, {"n": 1, "u": "https://commons.wikimedia.org/wiki/File:Taiwanese_aborigine_leader臺灣排灣族頭目卓杞篤(Tokitok_or_Tauketok,_左)_-_西鄉從道(中)_-_一色(Isa,_右)於1874.jpg", "a": "Unknown author", "l": "Public domain（已裁切）"}, {"n": 2, "u": "https://commons.wikimedia.org/wiki/File:Scene_of_signing_Treaty_of_Shimonoseki_pictorial.jpg", "a": "明治時期日本錦繪（作者如圖所示）", "l": "Public domain（已裁切）"}, {"n": 2, "u": "https://commons.wikimedia.org/wiki/File:The_landing_of_Japanese_troops_at_Fangliao.jpg", "a": "小川一真（Ogawa Kazumasa）", "l": "Public domain"}, {"n": 3, "u": "https://commons.wikimedia.org/wiki/File:Smoke_and_flames_at_Truwan_during_Musha_Incident.jpg", "a": "Unknown photographer", "l": "Public domain"}, {"n": 3, "u": "https://commons.wikimedia.org/wiki/File:Police_trainee_guarding_Musha_tribe_after_the_occupation_1930.jpg", "a": "Unknown author", "l": "Public domain"}, {"n": 4, "u": "https://commons.wikimedia.org/wiki/File:Sluice_gates,_Uzanto,_Kanan_Irrigation_System.jpg", "a": "United States. Office of the Chief of Na", "l": "Public domain"}, {"n": 4, "u": "https://commons.wikimedia.org/wiki/File:Train_transporting_gravel_for_the_construction_of_dam_of_Kanan_Irrigation_System.jpg", "a": "Unknown author", "l": "Public domain"}, {"n": 4, "u": "https://commons.wikimedia.org/wiki/File:Steam_excavator_at_the_construction_site_of_Kanan_Irrigation_System.jpg", "a": "臺灣古寫真上色 gjtaiwan.com/oldtwcolor", "l": "CC BY-SA 4.0"}, {"n": 5, "u": "https://commons.wikimedia.org/wiki/File:Governor-General%27s_Office_after_the_bombardment_in_Taihoku_1945.jpg", "a": "臺灣古寫真上色 gjtaiwan.com/oldtwcolor", "l": "CC BY-SA 4.0"}, {"n": 5, "u": "https://commons.wikimedia.org/wiki/File:Ruins_after_the_bombardment_in_Taihoku_1945.jpg", "a": "鄧南光", "l": "Public domain"}, {"n": 5, "u": "https://commons.wikimedia.org/wiki/File:Taihoku_Air_Raid_1945.jpg", "a": "Air Force History Research Agency, Unite", "l": "Public domain（已裁切）"}, {"n": 6, "u": "https://commons.wikimedia.org/wiki/File:Surrender_ceremony_Taiwan_1945.jpg", "a": "Unknown author", "l": "Public domain"}, {"n": 6, "u": "https://commons.wikimedia.org/wiki/File:Student_welcome_KMT_1945.jpg", "a": "Unknown author", "l": "Public domain"}, {"n": 6, "u": "https://commons.wikimedia.org/wiki/File:Retrocession_day_1945.jpg", "a": "Unknown author", "l": "Public domain（已裁切）"}, {"n": 7, "u": "https://commons.wikimedia.org/wiki/File:228_Incident_h.jpg", "a": "（Commons 未註明，1947 年攝）", "l": "Public domain"}, {"n": 7, "u": "https://commons.wikimedia.org/wiki/File:People_Taipei_Station_1947.jpg", "a": "Unknown author", "l": "Public domain"}, {"n": 7, "u": "https://commons.wikimedia.org/wiki/File:二二八事件中毀損的汽車軀殼.jpg", "a": "中央通訊社", "l": "Public domain"}, {"n": 8, "u": "https://commons.wikimedia.org/wiki/File:Chung_Hai_(LST-201)_damaged_by_torpedo_during_the_Second_Taiwan_Strait_Crisis.jpg", "a": "Anonymous / unknown author", "l": "Public domain"}, {"n": 8, "u": "https://commons.wikimedia.org/wiki/File:M55ROC.jpg", "a": "Unknown ROC soldier", "l": "Public domain"}, {"n": 8, "u": "https://commons.wikimedia.org/wiki/File:USS_Lexington_(CVA-16)_underway_during_1958_Taiwan_Strait_Crisis.JPG", "a": "USN", "l": "Public domain"}, {"n": 9, "u": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E4%B8%83%E6%B0%B4%E7%81%BD01.JPG", "a": "Pbdragonwang", "l": "Public domain"}, {"n": 9, "u": "https://commons.wikimedia.org/wiki/File:CT169%E8%92%B8%E6%B1%BD%E7%81%AB%E8%BB%8A%E9%A0%AD%E9%81%AD%E5%85%AB%E4%B8%83%E6%B0%B4%E7%81%BD%E8%A5%B2%E6%93%8A%E5%82%BE%E6%96%9C.jpg", "a": "國家發展委員會檔案管理局", "l": "Public domain"}, {"n": 9, "u": "https://commons.wikimedia.org/wiki/File:%E5%85%AB%E4%B8%83%E6%B0%B4%E7%81%BD02.jpg", "a": "Pbdragonwang", "l": "Public domain"}, {"n": 10, "u": "https://commons.wikimedia.org/wiki/File:Tunnels_on_Central_Cross-Island_Highway_in_Taiwan.jpg", "a": "Dquai", "l": "CC BY-SA 4.0"}, {"n": 10, "u": "https://commons.wikimedia.org/wiki/File:Taroko_National_Park_Changchun_(Eternal_Spring)_Shrine%EF%BC%8BWEI,_WAN-CHEN%EF%BC%8B1.jpg", "a": "WEI, WAN-CHEN（魏琬臻）", "l": "CC BY-SA 4.0"}, {"n": 11, "u": "https://commons.wikimedia.org/wiki/File:TTV_Building_1962.jpg", "a": "臺灣電視公司", "l": "Public domain"}, {"n": 11, "u": "https://commons.wikimedia.org/wiki/File:TTV_14T-511_front_view_20220428.jpg", "a": "Solomon203", "l": "CC BY-SA 4.0（已裁切）"}, {"n": 12, "u": "https://commons.wikimedia.org/wiki/File:Taiwan_formosa_vintage_history_other_places_dams_taipics003.jpg", "a": "Unknown author", "l": "CC BY-SA 3.0"}, {"n": 12, "u": "https://commons.wikimedia.org/wiki/File:Taiwan_formosa_vintage_history_other_places_dams_taipics008.jpg", "a": "Field Enterprises Inc.", "l": "CC BY-SA 3.0（已裁切）"}, {"n": 12, "u": "https://commons.wikimedia.org/wiki/File:Taiwan_formosa_vintage_history_other_places_dams_taipics014.jpg", "a": "Field Enterprises Inc.", "l": "CC BY-SA 3.0（已裁切）"}, {"n": 13, "u": "https://commons.wikimedia.org/wiki/File:%E7%B4%85%E8%91%89%E5%9C%8B%E5%B0%8F%E6%A3%92%E7%90%83%E5%A0%B4.jpg", "a": "圍棋誒夢", "l": "CC BY-SA 4.0"}, {"n": 14, "u": "https://commons.wikimedia.org/wiki/File:UN_General_Assembly_hall.jpg", "a": "Patrick Gruban, cropped and downsampled ", "l": "CC BY-SA 2.0"}, {"n": 15, "u": "https://commons.wikimedia.org/wiki/File:Deng_Xiaoping_and_Jimmy_Carter_at_the_arrival_ceremony_for_the_Vice_Premier_of_China._-_NARA_-_183157-restored.jpg", "a": "White House photographer (NARA 183157)", "l": "Public domain (US federal government work, NARA)"}, {"n": 15, "u": "https://commons.wikimedia.org/wiki/File:Deng_Xiaoping_and_Jimmy_Carter_sign_diplomatic_agreements_between_the_United_States_and_China._-_NARA_-_183277.tiff", "a": "White House photographer (NARA 183277)", "l": "Public domain (US federal government work, NARA)"}, {"n": 16, "u": "https://commons.wikimedia.org/wiki/File:%E7%AC%AC%E4%B8%80%E6%B3%95%E5%BA%AD01.jpg", "a": "吳蕙宇", "l": "CC BY-SA 4.0"}, {"n": 16, "u": "https://commons.wikimedia.org/wiki/File:19700105%E9%BB%83%E4%BF%A1%E4%BB%8B_touch_up.jpg", "a": "中央通訊社", "l": "Public domain"}, {"n": 17, "u": "https://commons.wikimedia.org/wiki/File:%E7%B4%85%E5%8D%81%E5%AD%97%E6%9C%83%E8%BE%A6%E7%90%86%E5%A4%A7%E9%99%B8%E6%8E%A2%E8%A6%AA%E6%89%8B%E7%BA%8C%E6%9C%8D%E5%8B%99.jpg", "a": "國家發展委員會檔案管理局", "l": "CC BY 3.0（已裁切）"}, {"n": 18, "u": "https://commons.wikimedia.org/wiki/File:Lee_Teng-hui_official_portrait.png", "a": "李登輝基金會", "l": "CC BY 4.0"}, {"n": 18, "u": "https://commons.wikimedia.org/wiki/File:USS_Independence_(CV-62)_underway_at_sea_on_10_March_1996.jpeg", "a": "U.S. Navy", "l": "Public domain (US Navy)"}, {"n": 19, "u": "https://commons.wikimedia.org/wiki/File:Te-chang_New_World_collapsed_19990929.jpg", "a": "David 75610", "l": "CC BY-SA 3.0"}, {"n": 19, "u": "https://commons.wikimedia.org/wiki/File:Tonshin_Building_collapsed_after_921_earthquake.jpg", "a": "Ho.siminn", "l": "CC BY-SA 3.0"}, {"n": 20, "u": "https://commons.wikimedia.org/wiki/File:THSR_700T_TR17_20130907.jpg", "a": "Rsa", "l": "CC BY-SA 3.0"}, {"n": 20, "u": "https://commons.wikimedia.org/wiki/File:THSR_Zuoying_Station_Platform_Area.JPG", "a": "Taiwan Junior", "l": "CC BY 2.5"}, {"n": 20, "u": "https://commons.wikimedia.org/wiki/File:THSR_700T_at_platform_of_Banciao_Station_20080318.jpg", "a": "mailer_diablo", "l": "CC BY-SA 3.0"}]};const S=DATA.items,K="twhistory.";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$("#stage");let SC=1;
+function fit(){SC=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`scale(${SC}) translate(-50%,-50%)`}
+addEventListener("resize",fit);fit();
+let done=new Set(JSON.parse(localStorage.getItem(K+"done")||"[]")),cur=+(localStorage.getItem(K+"cur")||0),step=1,pick=-1;
+function save(){localStorage.setItem(K+"done",JSON.stringify([...done]));localStorage.setItem(K+"cur",cur)}
+function show(v){$$(".view").forEach(x=>x.classList.toggle("on",x.id===v))}
+function fitText(el,max,min){let f=max;el.style.fontSize=f+"px";while(f>min&&(el.scrollHeight>el.clientHeight+1||el.scrollWidth>el.clientWidth+1)){f-=2;el.style.fontSize=f+"px"}}
+function home(){kill();stage.classList.remove("big");show("home");const g=$("#grid");g.innerHTML="";
+ S.forEach((a,i)=>{const b=document.createElement("button"),d=done.has(i);b.className="tile"+(d?"":" q");b.innerHTML=d?`<img src="img/${a.im[0]}" alt=""><span>${i+1}</span><small>${a.t}</small>`:(i+1);b.onclick=()=>open(i);g.appendChild(b)});
+ $("#bGo").textContent=done.size&&done.size<S.length?"▶ 接著猜第 "+(nextUndone()+1)+" 題":"▶ 開始"}
+function nextUndone(){for(let i=0;i<S.length;i++)if(!done.has(i))return i;return 0}
+$("#bGo").onclick=()=>open(nextUndone());
+$("#bReset").onclick=()=>{done.clear();cur=0;save();home()};
+$("#bHome").onclick=home;$("#bCred").onclick=()=>{show("cred");$("#cl").innerHTML=DATA.cred.map(c=>`<div>第 ${c.n} 題｜<a href="${c.u}" target="_blank" rel="noopener">${c.a}</a>｜${c.l}</div>`).join("")};$("#bCb").onclick=home;
+function open(i){cur=i;step=1;pick=-1;save();kill();show("play");render();prep(S[cur])}
+function render(){const a=S[cur];$("#play").classList.toggle("rev",step===4);stage.classList.remove("big");
+ $("#no").innerHTML=`第 <span>${cur+1}</span> 題 <small style="font-size:28px;color:var(--ink2)">／共 ${S.length} 題　這是哪一件大事？</small>`;
+ $$(".chip").forEach((c,i)=>{const s=[1,3,4][i];c.classList.toggle("on",s<step);c.classList.toggle("now",s===step)});
+ const p=$("#pics");if(p.dataset.k!==String(cur)){p.dataset.k=cur;p.innerHTML=a.im.map((f,i)=>`<div class="pic" data-i="${i}"><img src="img/${f}" alt="老照片 ${i+1}"><i>${i+1}</i></div>`).join("");$$(".pic").forEach(d=>d.onclick=()=>zoomImg(+d.dataset.i))}
+ const h=$("#hint"),t=h.querySelector(".tx");h.classList.toggle("wait",step<2);t.textContent=step>=2?a.h:"猜不出來？按「看提示和選項」";if(step>=2)fitText(t,48,26);else t.style.fontSize="";
+ const o=$("#opts"),tip=$("#tip");
+ if(step===3){tip.style.display="none";o.style.display="flex";o.innerHTML=a.o.map((x,i)=>`<button class="opt${pick===i?" sel":""}" data-i="${i}"><b>${i+1}</b><span>${x}</span></button>`).join("");
+  $$(".opt").forEach(b=>{b.onclick=()=>{pick=+b.dataset.i;render()};const s=b.querySelector("span");let f=36;while(f>22&&s.scrollWidth>s.clientWidth){f-=2;b.style.fontSize=f+"px"}})}
+ else{o.style.display="none";tip.style.display="block";tip.textContent=["","點照片可以放大看仔細","","",""][step]}
+ $("#bPrev").style.visibility=step>1?"visible":"hidden";
+ $("#bNext").textContent=["","看提示和選項 ▶","","公布答案 ▶"][step]||"";
+ if(step===4){$("#song").textContent=a.t;fitText($("#song"),92,40);$("#seal").textContent=a.end;$("#ver").textContent=a.loc+"｜"+a.yr;
+  $("#res").textContent=pick<0?"":pick===a.a?"答對了！就是第 "+(a.a+1)+" 個":"答案是第 "+(a.a+1)+" 個";
+  $("#fact div").textContent=a.fact;fitText($("#fact div"),34,17);$("#talk div").textContent=a.talk;fitText($("#talk div"),34,20);
+  $("#vsrc").textContent="影片："+a.vt;$("#bNx").textContent=cur===S.length-1?"回目錄 ▶":"下一題 ▶";$("#msg").style.display="none";stv()}}
+function go(d){if(!$("#play").classList.contains("on"))return;
+ if(d>0){if(step<3){step=3;render()}else if(step===3){step=4;done.add(cur);save();render();playClip()}else next()}
+ else{if(step===4){try{yp&&yp.pauseVideo()}catch(e){}clearInterval(tm);step=3;render()}else if(step>1){step=1;render()}}}
+function next(){if(cur===S.length-1)home();else open(cur+1)}
+$("#bNext").onclick=()=>go(1);$("#bPrev").onclick=$("#bBack").onclick=()=>go(-1);$("#bNx").onclick=next;
+let off=JSON.parse(localStorage.getItem(K+'off')||'{}');const ST=i=>Math.max(0,S[i].st+(off[S[i].yt]||0));
+function stv(){const m=ST(cur);$('#stv').textContent='起播 '+Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}
+function shift(d){if(step!==4)return;const a=S[cur];off[a.yt]=(off[a.yt]||0)+d;if(ST(cur)===0)off[a.yt]=-a.st;localStorage.setItem(K+'off',JSON.stringify(off));stv();playClip()}
+let ytReady=null,yp=null,ypId="",ypOK=0,pend=null,tm=0,sk=0,wd=0;
+function api(){return ytReady||(ytReady=new Promise((res,rej)=>{window.onYouTubeIframeAPIReady=()=>res();const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";t.onerror=()=>{ytReady=null;rej()};document.head.appendChild(t)}))}
+setTimeout(()=>api().catch(()=>{}),300);
+function kill(){clearInterval(tm);clearTimeout(wd);pend=null;if(yp){try{yp.destroy()}catch(e){}}yp=null;ypOK=0;ypId="";$("#vid").innerHTML=""}
+function note(t){$("#msg").style.display="block";$("#msg").textContent=t}
+function prep(a){if(yp&&ypId===a.yt)return;kill();ypId=a.yt;api().then(()=>{if(ypId!==a.yt||yp)return;$("#vid").innerHTML="<div></div>";
+ yp=new YT.Player($("#vid").firstChild,{videoId:a.yt,width:"100%",height:"100%",playerVars:{start:ST(cur),controls:1,rel:0,playsinline:1},events:{
+  onReady:()=>{ypOK=1;if(pend){const g=pend;pend=null;g()}},
+  onError:()=>note("這支影片放不出來，請按「下一題」")}})}).catch(()=>{ypId="";note("連不上 YouTube，請檢查網路")})}
+function playClip(){const a=S[cur];
+ const run=()=>{try{yp.unMute();yp.setVolume(100)}catch(e){}sk=Date.now();const t0=ST(cur);yp.seekTo(t0,true);yp.playVideo();clearInterval(tm);clearTimeout(wd);
+  wd=setTimeout(()=>{if(!yp||!yp.getPlayerState||step!==4)return;const ps=yp.getPlayerState();if(ps!==1&&ps!==3)note("▶ 沒有自動播放？請點一下影片中間的播放鈕")},3000);
+  tm=setInterval(()=>{if(!yp||!yp.getCurrentTime||Date.now()-sk<2000)return;if(yp.getCurrentTime()>=t0+a.len){yp.pauseVideo();clearInterval(tm)}},250)};
+ if(yp&&ypOK)run();else{pend=run;prep(a)}}
+$("#bRe").onclick=()=>{if(step===4){$("#msg").style.display="none";playClip()}};
+$("#bEar").onclick=()=>shift(-5);$("#bLate").onclick=()=>shift(5);$("#bBig").onclick=()=>stage.classList.add("big");$("#small").onclick=()=>stage.classList.remove("big");
+let zi=-1;
+function zoomImg(i){const a=S[cur];zi=i;$("#zi").src="img/"+a.im[i];$("#zi").style.display="block";$("#zt").style.display="none";$("#zn").textContent=`照片 ${i+1} ／ ${a.im.length}　← → 換下一張`;$("#zoom").classList.add("on")}
+function zoomTxt(t){zi=-1;$("#zi").style.display="none";const z=$("#zt");z.style.display="flex";z.textContent=t;$("#zn").textContent="";$("#zoom").classList.add("on");fitText(z,110,40)}
+function zoomOff(){$("#zoom").classList.remove("on")}
+$("#zoom").onclick=zoomOff;
+$("#hint").onclick=()=>step>=2&&zoomTxt(S[cur].h);$("#fact").onclick=()=>zoomTxt(S[cur].fact);$("#talk").onclick=()=>zoomTxt(S[cur].talk);
+addEventListener("keydown",e=>{const z=$("#zoom").classList.contains("on");
+ if(z){if(zi>=0&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const n=S[cur].im.length;zoomImg((zi+(e.key==="ArrowRight"?1:n-1))%n)}else zoomOff();e.preventDefault();return}
+ if(!$("#play").classList.contains("on")){if($("#home").classList.contains("on")&&(e.key===" "||e.key==="Enter")){e.preventDefault();open(nextUndone())}return}
+ if(e.key===" "||e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();go(1)}
+ else if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}
+ else if(e.key==="Escape"){if(stage.classList.contains("big"))stage.classList.remove("big");else home()}
+ else if(step===3&&"123".includes(e.key)){pick=+e.key-1;render()}
+ else if(step===4&&(e.key==="r"||e.key==="R"))playClip()
+ else if(step===4&&e.key==="[")shift(-5)
+ else if(step===4&&e.key==="]")shift(5)
+ else if(step===4&&(e.key==="f"||e.key==="F"))stage.classList.toggle("big")});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($("#play").classList.contains("on"))render()});
+home();
+</script></body></html>
