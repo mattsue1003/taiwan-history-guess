@@ -60,6 +60,19 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .opt b{flex:0 0 52px;height:52px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:30px}
 .opt span{overflow:hidden;text-overflow:ellipsis}
 .opt.sel{background:var(--gold)}
+#bOB{flex:0 0 auto;height:84px;font-size:30px;padding:0 22px;background:var(--gold);display:none}
+#hint.st3 #bOB{display:block}
+#ob{position:absolute;inset:0;z-index:70;display:none;background:var(--paper);background-image:repeating-linear-gradient(0deg,rgba(31,29,26,.03) 0 1px,transparent 1px 6px);padding:40px 60px 36px;flex-direction:column;gap:26px}
+#ob.on{display:flex}
+#ob .top{display:flex;align-items:center;gap:20px}
+#ob .top .lb{font-size:34px;font-weight:900;color:#fff;background:var(--red);padding:8px 20px;letter-spacing:5px}
+#ob .top .q{font-size:36px;font-weight:900;color:var(--ink2)}
+#obh{flex:0 0 220px;background:var(--card);border:4px solid var(--ink);box-shadow:6px 7px 0 var(--ink);padding:18px 34px;display:flex;align-items:center;font-size:64px;font-weight:900;line-height:1.3;overflow:hidden;font-family:"Noto Serif TC",serif}
+#obo{flex:1;display:flex;flex-direction:column;gap:20px;min-height:0}
+.ob{flex:1;min-height:0;background:var(--card);border:4px solid var(--ink);box-shadow:6px 7px 0 var(--ink);display:flex;align-items:center;gap:26px;padding:0 30px;font-size:62px;font-weight:900;white-space:nowrap;overflow:hidden;text-align:left}
+.ob b{flex:0 0 90px;height:90px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:54px}
+.ob.sel{background:var(--gold)}
+#ob .bt{display:flex;gap:20px;justify-content:space-between}
 #tip{flex:1;font-size:32px;font-weight:700;color:var(--ink2);text-align:center}
 /* 答案 */
 #ans{position:absolute;left:0;right:0;top:104px;bottom:0;display:none}
@@ -110,7 +123,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   <div id="bar"><button class="btn sm" id="bHome">◀ 目錄</button><div id="no"></div>
    <div id="chips"><div class="chip">老照片</div><div class="chip">提示三選一</div><div class="chip">答案影像</div></div></div>
   <div id="pics"></div>
-  <div id="hint"><div class="lb">提示</div><div class="tx"></div></div>
+  <div id="hint"><div class="lb">提示</div><div class="tx"></div><button class="btn" id="bOB">⤢ 放大提示和選項</button></div>
   <div id="foot"><button class="btn sm" id="bPrev">◀ 上一步</button><div id="tip"></div><div id="opts"></div><button class="btn pri" id="bNext"></button></div>
   <div id="ans">
    <div id="tv"><div id="vid"></div><div id="msg"></div></div><div id="vsrc"></div>
@@ -123,6 +136,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
  </section>
  <section id="cred" class="view"><button class="btn sm" id="bCb">◀ 回首頁</button><h2 class="serif">照片與影片出處</h2>
   <p>影片皆為 YouTube 嵌入播放，著作權屬原權利人。照片取自維基共享資源（Wikimedia Commons），依各自的授權條款使用，以下列出作者、授權與原始頁面。</p><div id="cl"></div></section>
+ <div id="ob"><div class="top"><span class="lb">提示</span><span class="q" id="obq"></span></div><div id="obh"></div><div id="obo"></div><div class="bt"><button class="btn" id="bObX">✕ 關閉，回到照片</button><button class="btn pri" id="bObA">公布答案 ▶</button></div></div>
  <div id="zoom"><span class="x">點一下關閉</span><img id="zi" alt=""><div id="zt"></div><div id="zn"></div></div>
 </div>
 <script>
@@ -142,12 +156,12 @@ function nextUndone(){for(let i=0;i<S.length;i++)if(!done.has(i))return i;return
 $("#bGo").onclick=()=>open(nextUndone());
 $("#bReset").onclick=()=>{done.clear();cur=0;save();home()};
 $("#bHome").onclick=home;$("#bCred").onclick=()=>{show("cred");$("#cl").innerHTML=DATA.cred.map(c=>`<div>第 ${c.n} 題｜<a href="${c.u}" target="_blank" rel="noopener">${c.a}</a>｜${c.l}</div>`).join("")};$("#bCb").onclick=home;
-function open(i){cur=i;step=1;pick=-1;save();kill();show("play");render();prep(S[cur])}
+function open(i){$("#ob").classList.remove("on");cur=i;step=1;pick=-1;save();kill();show("play");render();prep(S[cur])}
 function render(){const a=S[cur];$("#play").classList.toggle("rev",step===4);stage.classList.remove("big");
  $("#no").innerHTML=`第 <span>${cur+1}</span> 題 <small style="font-size:28px;color:var(--ink2)">／共 ${S.length} 題　這是哪一件大事？</small>`;
  $$(".chip").forEach((c,i)=>{const s=[1,3,4][i];c.classList.toggle("on",s<step);c.classList.toggle("now",s===step)});
  const p=$("#pics");if(p.dataset.k!==String(cur)){p.dataset.k=cur;p.innerHTML=a.im.map((f,i)=>`<div class="pic" data-i="${i}"><img src="img/${f}" alt="老照片 ${i+1}"><i>${i+1}</i></div>`).join("");$$(".pic").forEach(d=>d.onclick=()=>zoomImg(+d.dataset.i))}
- const h=$("#hint"),t=h.querySelector(".tx");h.classList.toggle("wait",step<2);t.textContent=step>=2?a.h:"猜不出來？按「看提示和選項」";if(step>=2)fitText(t,48,26);else t.style.fontSize="";
+ const h=$("#hint"),t=h.querySelector(".tx");h.classList.toggle("wait",step<2);h.classList.toggle("st3",step===3);t.textContent=step>=2?a.h:"猜不出來？按「看提示和選項」";if(step>=2)fitText(t,48,26);else t.style.fontSize="";
  const o=$("#opts"),tip=$("#tip");
  if(step===3){tip.style.display="none";o.style.display="flex";o.innerHTML=a.o.map((x,i)=>`<button class="opt${pick===i?" sel":""}" data-i="${i}"><b>${i+1}</b><span>${x}</span></button>`).join("");
   $$(".opt").forEach(b=>{b.onclick=()=>{pick=+b.dataset.i;render()};const s=b.querySelector("span");let f=36;while(f>22&&s.scrollWidth>s.clientWidth){f-=2;b.style.fontSize=f+"px"}})}
@@ -187,8 +201,14 @@ function zoomImg(i){const a=S[cur];zi=i;$("#zi").src="img/"+a.im[i];$("#zi").sty
 function zoomTxt(t){zi=-1;$("#zi").style.display="none";const z=$("#zt");z.style.display="flex";z.textContent=t;$("#zn").textContent="";$("#zoom").classList.add("on");fitText(z,110,40)}
 function zoomOff(){$("#zoom").classList.remove("on")}
 $("#zoom").onclick=zoomOff;
-$("#hint").onclick=()=>step>=2&&zoomTxt(S[cur].h);$("#fact").onclick=()=>zoomTxt(S[cur].fact);$("#talk").onclick=()=>zoomTxt(S[cur].talk);
-addEventListener("keydown",e=>{const z=$("#zoom").classList.contains("on");
+$("#hint").onclick=e=>{if(e.target.closest("#bOB"))return;step>=2&&zoomTxt(S[cur].h)};
+$("#bOB").onclick=e=>{e.stopPropagation();obOpen()};$("#bObX").onclick=obOff;$("#bObA").onclick=()=>{obOff();go(1)};
+function obOn(){return $("#ob").classList.contains("on")}
+function obOff(){$("#ob").classList.remove("on");render()}
+function obOpen(){const a=S[cur];$("#ob").classList.add("on");$("#obq").textContent=`第 ${cur+1} 題　這是哪一件大事？`;const h=$("#obh");h.textContent=a.h;fitText(h,72,36);obDraw()}
+function obDraw(){const a=S[cur],o=$("#obo");o.innerHTML=a.o.map((x,i)=>`<button class="ob${pick===i?" sel":""}" data-i="${i}"><b>${i+1}</b><span>${x}</span></button>`).join("");$$(".ob").forEach(b=>{b.onclick=()=>{pick=+b.dataset.i;obDraw()};let f=62;b.style.fontSize=f+"px";while(f>34&&b.scrollWidth>b.clientWidth){f-=2;b.style.fontSize=f+"px"}})}$("#fact").onclick=()=>zoomTxt(S[cur].fact);$("#talk").onclick=()=>zoomTxt(S[cur].talk);
+addEventListener("keydown",e=>{if(obOn()){e.preventDefault();if("123".includes(e.key)&&e.key.length===1){pick=+e.key-1;obDraw()}else if(e.key===" "||e.key==="Enter"||e.key==="ArrowRight"){obOff();go(1)}else if(e.key==="Escape"||e.key==="ArrowLeft"){obOff()}return}
+ const z=$("#zoom").classList.contains("on");
  if(z){if(zi>=0&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){const n=S[cur].im.length;zoomImg((zi+(e.key==="ArrowRight"?1:n-1))%n)}else zoomOff();e.preventDefault();return}
  if(!$("#play").classList.contains("on")){if($("#home").classList.contains("on")&&(e.key===" "||e.key==="Enter")){e.preventDefault();open(nextUndone())}return}
  if(e.key===" "||e.key==="ArrowRight"||e.key==="Enter"){e.preventDefault();go(1)}
